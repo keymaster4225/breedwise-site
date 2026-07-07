@@ -5,9 +5,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="BreedWise — Horse breeding records for mares, stallions, and foals. Mobile app for iOS and Android.">
   <title>BreedWise — Horse Breeding Records</title>
+  <link rel="canonical" href="https://breedwise.app/">
+  <link rel="icon" href="assets/icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icon.png">
+  <meta name="theme-color" content="#4A3728">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BreedWise">
+  <meta property="og:title" content="BreedWise — Horse Breeding Records">
+  <meta property="og:description" content="From daily logs to foaling, BreedWise keeps every mare, stallion, and foaling record organized — and right in your pocket.">
+  <meta property="og:url" content="https://breedwise.app/">
+  <meta property="og:image" content="https://breedwise.app/assets/icon.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="BreedWise — Horse Breeding Records">
+  <meta name="twitter:description" content="From daily logs to foaling, BreedWise keeps every mare, stallion, and foaling record organized — and right in your pocket.">
+  <meta name="twitter:image" content="https://breedwise.app/assets/icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&w=1600&q=80">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js');</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    "name": "BreedWise",
+    "operatingSystem": "iOS, Android",
+    "applicationCategory": "BusinessApplication",
+    "description": "Horse breeding records for mares, stallions, and foals — daily logs, breeding history, cycle tracking, and foaling records.",
+    "url": "https://breedwise.app/",
+    "installUrl": [
+      "https://apps.apple.com/us/app/breedwise-for-horse-breeders/id6761438369",
+      "https://play.google.com/store/apps/details?id=com.anonymous.breedwise"
+    ]
+  }
+  </script>
   <style>
     :root {
       --cocoa:            #4A3728;
@@ -27,7 +58,10 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+    }
 
     body {
       font-family: 'Inter', sans-serif;
@@ -37,16 +71,48 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* ── Reveal ──────────────────────────────────────────── */
-    [data-reveal] {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.65s cubic-bezier(0.16,1,0.3,1),
-                  transform 0.65s cubic-bezier(0.16,1,0.3,1);
+    h1, h2, h3 { text-wrap: balance; }
+
+    ::selection { background: var(--sage-container); color: var(--cocoa); }
+
+    a:focus-visible {
+      outline: 2px solid var(--sage-deep);
+      outline-offset: 3px;
+      border-radius: 4px;
     }
-    [data-reveal].revealed           { opacity: 1; transform: none; }
+    nav a:focus-visible,
+    .hero a:focus-visible,
+    .accent-band a:focus-visible,
+    footer a:focus-visible { outline-color: var(--cream); }
+
+    /* ── Reveal (JS-gated so content is never hidden without it).
+       Uses the standalone `translate` property, not `transform`, so it
+       can never clobber element transforms (e.g. the mobile phone scale). ── */
+    html.js [data-reveal] {
+      opacity: 0;
+      translate: 0 28px;
+      transition: opacity 0.65s cubic-bezier(0.16,1,0.3,1),
+                  translate 0.65s cubic-bezier(0.16,1,0.3,1);
+    }
+    html.js [data-reveal].revealed   { opacity: 1; translate: none; }
     [data-reveal-delay="1"]          { transition-delay: 0.12s; }
     [data-reveal-delay="2"]          { transition-delay: 0.24s; }
+
+    @media print {
+      html.js [data-reveal] { opacity: 1 !important; translate: none !important; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html.js [data-reveal] {
+        opacity: 1;
+        translate: none;
+        transition: none;
+      }
+      .hero-eyebrow, .hero-rule, .hero h1, .hero p, .hero .store-badges {
+        animation: none !important;
+      }
+      .store-badge:hover, .store-badge { transform: none; }
+    }
 
     /* ── Nav ─────────────────────────────────────────────── */
     nav {
@@ -54,7 +120,11 @@
       top: 0;
       z-index: 100;
       background: var(--cocoa);
-      padding: 15px 40px;
+      padding: 14px 40px;
+    }
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -82,7 +152,7 @@
       color: var(--cocoa);
       background: var(--sage);
       text-decoration: none;
-      padding: 8px 20px;
+      padding: 10px 22px;
       border-radius: 100px;
       transition: background 0.15s;
     }
@@ -96,7 +166,7 @@
       background-position: center 40%;
     }
     .hero-overlay {
-      background: rgba(74,55,40,0.82);
+      background: linear-gradient(rgba(74,55,40,0.78), rgba(74,55,40,0.88));
       padding: 96px 24px 104px;
       text-align: center;
     }
@@ -106,7 +176,7 @@
       font-weight: 500;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--tan);
+      color: var(--tan-container);
       margin-bottom: 8px;
       animation: heroFade 0.7s cubic-bezier(0.16,1,0.3,1) backwards;
     }
@@ -132,10 +202,11 @@
     .hero p {
       font-size: 17px;
       color: var(--cream);
-      opacity: 0.6;
+      opacity: 0.85;
       max-width: 460px;
       margin: 0 auto 48px;
       line-height: 1.75;
+      text-wrap: pretty;
       animation: heroUp 0.75s 0.2s cubic-bezier(0.16,1,0.3,1) backwards;
     }
     .hero .store-badges {
@@ -170,10 +241,11 @@
       font-weight: 500;
       transition: background 0.15s, transform 0.15s;
     }
-    .store-badge:hover { background: var(--sage-container); transform: translateY(-2px); }
+    .store-badge:hover  { background: var(--sage-container); transform: translateY(-2px); }
+    .store-badge:active { transform: translateY(0); }
     .store-badge svg   { flex-shrink: 0; }
     .badge-text        { text-align: left; line-height: 1.2; }
-    .badge-subtitle    { display: block; font-size: 10px; opacity: 0.6; letter-spacing: 0.03em; margin-bottom: 1px; }
+    .badge-subtitle    { display: block; font-size: 10px; letter-spacing: 0.03em; margin-bottom: 1px; }
     .badge-title       { display: block; font-size: 17px; font-weight: 500; letter-spacing: -0.01em; }
 
     /* ── Proof Strip ─────────────────────────────────────── */
@@ -183,9 +255,9 @@
       text-align: center;
     }
     .proof-strip p {
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 500;
-      color: var(--text-secondary);
+      color: var(--text-primary);
       letter-spacing: 0.02em;
     }
     .proof-dot {
@@ -209,11 +281,10 @@
       gap: 28px;
     }
     .mockup-label {
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--text-muted);
+      font-family: 'Lora', serif;
+      font-style: italic;
+      font-size: 17px;
+      color: var(--text-secondary);
     }
     .phones-wrap {
       position: relative;
@@ -261,13 +332,27 @@
     }
     .ui-label {
       font-size: 10px;
-      font-weight: 700;
+      font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--tan);
+      color: var(--text-secondary);
       padding: 0 2px;
       margin-top: 2px;
     }
+    .ui-avatar {
+      width: 22px; height: 22px;
+      border-radius: 6px;
+      background: var(--sage-container);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Lora', serif;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--sage-deep);
+      flex-shrink: 0;
+    }
+    .ui-row .icon-line { width: 14px; height: 14px; color: var(--text-secondary); }
     .ui-row {
       display: flex;
       align-items: center;
@@ -299,8 +384,12 @@
       font-weight: 500;
     }
     @media (max-width: 580px) {
-      .phones-wrap { transform: scale(0.62); transform-origin: center; }
-      .mockup-section { padding: 40px 24px; min-height: 310px; }
+      .mockup-section { padding: 40px 24px; overflow: hidden; }
+      .phones-wrap {
+        transform: scale(0.62);
+        transform-origin: center;
+        margin: -70px 0 -76px;
+      }
     }
 
     /* ── Features ────────────────────────────────────────── */
@@ -329,6 +418,11 @@
       border-radius: 2px;
       margin: 0 auto;
     }
+    .accent-rule.left {
+      width: 28px;
+      height: 2px;
+      margin: 0 0 18px;
+    }
 
     /* Feature rows */
     .feature-row {
@@ -341,15 +435,6 @@
     }
     .feature-row:last-child { border-bottom: none; }
 
-    .feature-num {
-      display: block;
-      font-family: 'Lora', serif;
-      font-size: 11px;
-      font-weight: 400;
-      color: var(--tan);
-      letter-spacing: 0.1em;
-      margin-bottom: 14px;
-    }
     .feature-row-title {
       font-family: 'Lora', serif;
       font-size: clamp(20px, 2.5vw, 26px);
@@ -364,6 +449,7 @@
       color: var(--text-secondary);
       line-height: 1.78;
       max-width: 380px;
+      text-wrap: pretty;
     }
 
     /* ── App Panels (feature visuals) ────────────────────── */
@@ -378,12 +464,24 @@
     .app-panel.warm { background: var(--tan-warm);       border-color: rgba(139,115,85,0.18); }
 
     .panel-header {
-      font-size: 9.5px;
-      font-weight: 700;
+      font-size: 10px;
+      font-weight: 600;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--tan);
+      color: var(--text-secondary);
       margin-bottom: 14px;
+    }
+
+    /* Inline icons (replace emoji for cross-platform consistency) */
+    .icon-line {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      flex-shrink: 0;
     }
 
     /* Mare entries */
@@ -404,7 +502,10 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 17px;
+      font-family: 'Lora', serif;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--sage-deep);
       flex-shrink: 0;
     }
     .mare-info { flex: 1; min-width: 0; }
@@ -427,7 +528,7 @@
       flex-shrink: 0;
     }
     .status-chip.in-foal { background: var(--sage-container); color: var(--sage-deep); }
-    .status-chip.open    { background: var(--cream-warm); color: var(--text-muted); border: 1px solid var(--outline); }
+    .status-chip.open    { background: var(--cream-warm); color: var(--text-secondary); border: 1px solid var(--outline); }
     .status-chip.foaled  { background: #E3EEF9; color: #2D5F8A; }
 
     /* Photo gallery */
@@ -506,7 +607,7 @@
     .photo-count {
       font-size: 10px;
       font-weight: 600;
-      color: var(--text-muted);
+      color: var(--text-secondary);
       background: var(--cream-warm);
       padding: 2px 8px;
       border-radius: 10px;
@@ -554,7 +655,7 @@
     .legend-dot.muted { background: var(--outline); }
     .map-caption {
       font-size: 10.5px;
-      color: var(--text-muted);
+      color: var(--text-secondary);
       text-align: center;
     }
 
@@ -570,7 +671,7 @@
     .log-date {
       font-size: 10px;
       font-weight: 600;
-      color: var(--tan);
+      color: var(--text-secondary);
       width: 36px;
       flex-shrink: 0;
       padding-top: 2px;
@@ -586,7 +687,7 @@
       flex-shrink: 0;
     }
     .log-badge.green { background: var(--sage-container); color: var(--sage-deep); }
-    .log-badge.muted { background: var(--cream-warm); color: var(--text-muted); }
+    .log-badge.muted { background: var(--cream-warm); color: var(--text-secondary); }
     .log-badge.blue  { background: #E3EEF9; color: #2D5F8A; }
 
     /* Export panel */
@@ -607,9 +708,10 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 18px;
+      color: var(--text-primary);
       flex-shrink: 0;
     }
+    .report-icon .icon-line { width: 18px; height: 18px; }
     .report-info { flex: 1; }
     .report-name { font-size: 12px; font-weight: 500; color: var(--text-primary); }
     .report-meta { font-size: 10px; color: var(--text-secondary); margin-top: 1px; }
@@ -634,7 +736,13 @@
       text-align: center;
       border: 1px solid var(--outline-faint);
     }
-    .export-option-icon  { font-size: 19px; display: block; margin-bottom: 4px; }
+    .export-option .icon-line {
+      width: 18px;
+      height: 18px;
+      display: block;
+      margin: 0 auto 6px;
+      color: var(--text-primary);
+    }
     .export-option-label { font-size: 9.5px; color: var(--text-secondary); font-weight: 500; }
 
     /* ── Accent Band ─────────────────────────────────────── */
@@ -643,14 +751,13 @@
       padding: 80px 24px;
       text-align: center;
     }
-    .band-eyebrow {
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--sage);
-      margin-bottom: 20px;
-      opacity: 0.75;
+    .band-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      display: block;
+      margin: 0 auto 26px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.28);
     }
     .accent-band h2 {
       font-family: 'Lora', serif;
@@ -697,13 +804,13 @@
       font-size: 13px;
       font-weight: 500;
       border: 1px solid rgba(253,251,247,0.2);
-      padding: 7px 16px;
+      padding: 10px 18px;
       border-radius: 8px;
-      opacity: 0.7;
+      opacity: 0.75;
       transition: opacity 0.15s, border-color 0.15s;
     }
     .footer-link:hover { opacity: 1; border-color: rgba(253,251,247,0.5); }
-    .footer-copy { font-size: 12px; color: var(--cream); opacity: 0.35; }
+    .footer-copy { font-size: 12px; color: var(--cream); opacity: 0.6; }
 
     /* ── Responsive ──────────────────────────────────────── */
     @media (max-width: 820px) {
@@ -727,14 +834,16 @@
 <body>
 
   <nav>
-    <div class="nav-left">
-      <img src="assets/icon.png" alt="" class="nav-logo" aria-hidden="true">
-      <span class="nav-name">BreedWise</span>
+    <div class="nav-inner">
+      <div class="nav-left">
+        <img src="assets/icon.png" alt="" class="nav-logo" aria-hidden="true">
+        <span class="nav-name">BreedWise</span>
+      </div>
+      <a href="https://apps.apple.com/us/app/breedwise-for-horse-breeders/id6761438369"
+         class="nav-cta"
+         target="_blank"
+         rel="noopener noreferrer">Get the App</a>
     </div>
-    <a href="https://apps.apple.com/us/app/breedwise-for-horse-breeders/id6761438369"
-       class="nav-cta"
-       target="_blank"
-       rel="noopener noreferrer">Get the App</a>
   </nav>
 
   <section class="hero" aria-labelledby="hero-heading">
@@ -765,7 +874,7 @@
            target="_blank" rel="noopener noreferrer"
            aria-label="Get BreedWise on Google Play">
           <svg width="18" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M8 5v14l11-7z"/>
+            <path d="M3 20.5V3.5c0-.59.34-1.11.84-1.35L13.69 12l-9.85 9.85c-.5-.25-.84-.76-.84-1.35M16.81 15.12L6.05 21.34l8.49-8.49 2.27 2.27M20.16 10.81c.34.27.59.69.59 1.19 0 .5-.22.9-.57 1.18l-2.29 1.32-2.5-2.5 2.5-2.5 2.27 1.31M6.05 2.66l10.76 6.22-2.27 2.27-8.49-8.49z"/>
           </svg>
           <div class="badge-text">
             <span class="badge-subtitle">Get it on</span>
@@ -776,12 +885,12 @@
     </div>
   </section>
 
-  <div class="proof-strip" aria-hidden="true">
+  <div class="proof-strip">
     <p>
       iOS &amp; Android
-      <span class="proof-dot"></span>
+      <span class="proof-dot" aria-hidden="true"></span>
       Mares, Stallions &amp; Foals
-      <span class="proof-dot"></span>
+      <span class="proof-dot" aria-hidden="true"></span>
       Made by horse people
     </p>
   </div>
@@ -795,16 +904,16 @@
           <div class="phone-notch"></div>
           <div class="ui-label">Mare Records</div>
           <div class="ui-row">
-            <span class="ui-icon" aria-hidden="true">🐴</span>
+            <span class="ui-avatar" aria-hidden="true">B</span>
             <div>
-              <div class="ui-text">Bella — TB Mare</div>
+              <div class="ui-text">Bella · TB Mare</div>
               <div class="ui-text muted">Last bred: Apr 12</div>
             </div>
           </div>
           <div class="ui-row alt">
-            <span class="ui-icon" aria-hidden="true">🐴</span>
+            <span class="ui-avatar" aria-hidden="true">R</span>
             <div>
-              <div class="ui-text">Rosie — AQHA</div>
+              <div class="ui-text">Rosie · AQHA</div>
               <div class="ui-text muted">Cycle day 9</div>
             </div>
           </div>
@@ -826,14 +935,19 @@
           <div class="phone-notch"></div>
           <div class="ui-label">Breeding Log</div>
           <div class="ui-row alt">
-            <span class="ui-icon" aria-hidden="true">🧬</span>
+            <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3v18M5.2 7.5l13.6 9M18.8 7.5l-13.6 9"/>
+            </svg>
             <div>
               <div class="ui-text">AI · Frozen · Apr 14</div>
               <div class="ui-text muted">Confirmed in foal</div>
             </div>
           </div>
           <div class="ui-row">
-            <span class="ui-icon" aria-hidden="true">🧬</span>
+            <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6.2 20.2c-1.9-2.7-3-5.2-3-7.8C3.2 7 7 3.4 12 3.4s8.8 3.6 8.8 9c0 2.6-1.1 5.1-3 7.8"/>
+              <path d="M4.4 15.5h.01M19.6 15.5h.01M3.7 11h.01M20.3 11h.01"/>
+            </svg>
             <div>
               <div class="ui-text">Live cover · Mar 28</div>
               <div class="ui-text muted">Ovulation day 15</div>
@@ -849,7 +963,10 @@
           </div>
           <div class="ui-label">Export &amp; Share</div>
           <div class="ui-row plain">
-            <span class="ui-icon" aria-hidden="true">📄</span>
+            <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M14 3H7a1.5 1.5 0 0 0-1.5 1.5v15A1.5 1.5 0 0 0 7 21h10a1.5 1.5 0 0 0 1.5-1.5V7.5L14 3z"/>
+              <path d="M14 3v4.5h4.5M9 12.5h6M9 16h6"/>
+            </svg>
             <div class="ui-text muted">PDF Report · Ready</div>
           </div>
           <div style="display:flex;gap:4px;margin-top:2px;">
@@ -870,15 +987,15 @@
     <!-- 01: Mare & Stallion Records — text left, visual right -->
     <article class="feature-row">
       <div data-reveal>
-        <span class="feature-num">01</span>
+        <hr class="accent-rule left" aria-hidden="true">
         <h3 class="feature-row-title">Mare &amp; Stallion Records</h3>
-        <p class="feature-row-desc">Every horse in your operation, at a glance. Daily logs, breeding history, cycle tracking, and foaling records — all linked, all searchable, all in one place.</p>
+        <p class="feature-row-desc">Every horse in your operation, at a glance. Daily logs, breeding history, cycle tracking, and foaling records: all linked, all searchable, all in one place.</p>
       </div>
       <div data-reveal data-reveal-delay="1">
         <div class="app-panel sage">
           <div class="panel-header">Your Mares</div>
           <div class="mare-entry">
-            <div class="mare-avatar">🐴</div>
+            <div class="mare-avatar" aria-hidden="true">B</div>
             <div class="mare-info">
               <div class="mare-name">Bella</div>
               <div class="mare-meta">TB Mare · Last bred Apr 12</div>
@@ -886,7 +1003,7 @@
             <span class="status-chip in-foal">In foal</span>
           </div>
           <div class="mare-entry">
-            <div class="mare-avatar">🐴</div>
+            <div class="mare-avatar" aria-hidden="true">R</div>
             <div class="mare-info">
               <div class="mare-name">Rosie</div>
               <div class="mare-meta">AQHA · Cycle day 9</div>
@@ -894,7 +1011,7 @@
             <span class="status-chip open">Open</span>
           </div>
           <div class="mare-entry">
-            <div class="mare-avatar">🐴</div>
+            <div class="mare-avatar" aria-hidden="true">S</div>
             <div class="mare-info">
               <div class="mare-name">Silver Lining</div>
               <div class="mare-meta">Paint · Foaled Apr 28</div>
@@ -932,16 +1049,16 @@
         </div>
       </div>
       <div data-reveal data-reveal-delay="1">
-        <span class="feature-num">02</span>
+        <hr class="accent-rule left" aria-hidden="true">
         <h3 class="feature-row-title">Visual Record</h3>
-        <p class="feature-row-desc">Attach photos to any daily log — ultrasound images, cervix checks, or foaling progress. The visual record stays right beside your notes, always.</p>
+        <p class="feature-row-desc">Attach photos to any daily log: ultrasound images, cervix checks, or foaling progress. The visual record stays right beside your notes, always.</p>
       </div>
     </article>
 
     <!-- 03: Interactive Cyst Map — text left, visual right -->
     <article class="feature-row">
       <div data-reveal>
-        <span class="feature-num">03</span>
+        <hr class="accent-rule left" aria-hidden="true">
         <h3 class="feature-row-title">Interactive Cyst Map</h3>
         <p class="feature-row-desc">Tap directly on a uterine diagram to pin and track cyst locations over time, giving your vet a clear visual history at every check.</p>
       </div>
@@ -963,11 +1080,11 @@
             <div class="map-legend">
               <div class="legend-item">
                 <div class="legend-dot red"></div>
-                Apr 14 — 8mm
+                Apr 14 · 8mm
               </div>
               <div class="legend-item">
                 <div class="legend-dot muted"></div>
-                Mar 28 — 6mm
+                Mar 28 · 6mm
               </div>
             </div>
             <p class="map-caption">Tap to pin. Track changes over time.</p>
@@ -984,7 +1101,7 @@
           <div class="log-entry">
             <div class="log-date">Apr 14</div>
             <div class="log-content">
-              <div class="log-event">AI — Frozen semen</div>
+              <div class="log-event">AI · Frozen semen</div>
               <div class="log-detail">Ovulation day 14 · 24mm follicle</div>
             </div>
             <span class="log-badge green">In foal</span>
@@ -1000,7 +1117,7 @@
           <div class="log-entry">
             <div class="log-date">Apr 28</div>
             <div class="log-content">
-              <div class="log-event">Foaling — Silver Lining</div>
+              <div class="log-event">Foaling · Silver Lining</div>
               <div class="log-detail">Filly · healthy</div>
             </div>
             <span class="log-badge blue">Foaled</span>
@@ -1008,41 +1125,55 @@
         </div>
       </div>
       <div data-reveal data-reveal-delay="1">
-        <span class="feature-num">04</span>
+        <hr class="accent-rule left" aria-hidden="true">
         <h3 class="feature-row-title">Full Breeding Traceability</h3>
-        <p class="feature-row-desc">Log live cover, AI, and frozen semen with cycle-by-cycle detail, ovulation tracking, and foal outcomes — a complete record from first cover to foal on the ground.</p>
+        <p class="feature-row-desc">Log live cover, AI, and frozen semen with cycle-by-cycle detail, ovulation tracking, and foal outcomes. A complete record from first cover to foal on the ground.</p>
       </div>
     </article>
 
     <!-- 05: Export & Share — text left, visual right -->
     <article class="feature-row">
       <div data-reveal>
-        <span class="feature-num">05</span>
+        <hr class="accent-rule left" aria-hidden="true">
         <h3 class="feature-row-title">Export &amp; Share</h3>
-        <p class="feature-row-desc">Generate PDF reports for your vet or a buyer, or transfer complete horse records between devices — everything BreedWise knows, in a single file.</p>
+        <p class="feature-row-desc">Generate PDF reports for your vet or a buyer, or transfer complete horse records between devices: everything BreedWise knows, in a single file.</p>
       </div>
       <div data-reveal data-reveal-delay="1">
         <div class="app-panel warm">
           <div class="panel-header">Export &amp; Share</div>
           <div class="report-card">
-            <div class="report-icon">📄</div>
+            <div class="report-icon">
+              <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M14 3H7a1.5 1.5 0 0 0-1.5 1.5v15A1.5 1.5 0 0 0 7 21h10a1.5 1.5 0 0 0 1.5-1.5V7.5L14 3z"/>
+                <path d="M14 3v4.5h4.5M9 12.5h6M9 16h6"/>
+              </svg>
+            </div>
             <div class="report-info">
-              <div class="report-name">Bella — Full Record</div>
+              <div class="report-name">Bella · Full Record</div>
               <div class="report-meta">PDF · 8 pages · Ready to send</div>
             </div>
             <div class="report-btn">Share</div>
           </div>
           <div class="export-options">
             <div class="export-option">
-              <span class="export-option-icon">📤</span>
+              <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 15V4M8 8l4-4 4 4"/>
+                <path d="M5 14v5a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-5"/>
+              </svg>
               <span class="export-option-label">Send to vet</span>
             </div>
             <div class="export-option">
-              <span class="export-option-icon">💾</span>
+              <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 4v11M8 11l4 4 4-4"/>
+                <path d="M5 14v5a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-5"/>
+              </svg>
               <span class="export-option-label">Save record</span>
             </div>
             <div class="export-option">
-              <span class="export-option-icon">📋</span>
+              <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="9" y="9" width="11" height="11" rx="2"/>
+                <path d="M5 15V5a2 2 0 0 1 2-2h10"/>
+              </svg>
               <span class="export-option-label">BreedWise file</span>
             </div>
           </div>
@@ -1053,7 +1184,7 @@
   </section>
 
   <div class="accent-band">
-    <p class="band-eyebrow" data-reveal>BreedWise</p>
+    <img src="assets/icon.png" alt="" class="band-icon" aria-hidden="true" data-reveal>
     <h2 data-reveal data-reveal-delay="1">Everything your breeding program needs, in your pocket.</h2>
     <div class="store-badges" data-reveal data-reveal-delay="2">
       <a href="https://apps.apple.com/us/app/breedwise-for-horse-breeders/id6761438369"
@@ -1073,7 +1204,7 @@
          target="_blank" rel="noopener noreferrer"
          aria-label="Get BreedWise on Google Play">
         <svg width="18" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M8 5v14l11-7z"/>
+          <path d="M3 20.5V3.5c0-.59.34-1.11.84-1.35L13.69 12l-9.85 9.85c-.5-.25-.84-.76-.84-1.35M16.81 15.12L6.05 21.34l8.49-8.49 2.27 2.27M20.16 10.81c.34.27.59.69.59 1.19 0 .5-.22.9-.57 1.18l-2.29 1.32-2.5-2.5 2.5-2.5 2.27 1.31M6.05 2.66l10.76 6.22-2.27 2.27-8.49-8.49z"/>
         </svg>
         <div class="badge-text">
           <span class="badge-subtitle">Get it on</span>
@@ -1092,20 +1223,37 @@
          class="footer-link" target="_blank" rel="noopener noreferrer">Google Play</a>
       <a href="privacy-policy.html" class="footer-link">Privacy Policy</a>
     </div>
-    <p class="footer-copy">© 2025 BreedWise. All rights reserved.</p>
+    <p class="footer-copy">© 2026 BreedWise. All rights reserved.</p>
   </footer>
 
   <script>
     (function() {
+      var els = document.querySelectorAll('[data-reveal]');
+      var animated = document.querySelectorAll(
+        '[data-reveal], .hero-eyebrow, .hero-rule, .hero h1, .hero p, .hero .store-badges'
+      );
+      // Content must never stay hidden in contexts where the observer,
+      // transitions, or animations can't run (headless capture, throttled tabs).
+      function settle(el) {
+        el.style.transition = 'none';
+        el.style.animation = 'none';
+        el.style.opacity = '1';
+        el.style.translate = 'none';
+      }
+      var safety = setTimeout(function() {
+        animated.forEach(settle);
+      }, 2000);
       var observer = new IntersectionObserver(function(entries) {
+        clearTimeout(safety);
         entries.forEach(function(entry) {
           if (entry.isIntersecting) {
             entry.target.classList.add('revealed');
             observer.unobserve(entry.target);
+            setTimeout(settle, 1400, entry.target);
           }
         });
       }, { threshold: 0.08 });
-      document.querySelectorAll('[data-reveal]').forEach(function(el) {
+      els.forEach(function(el) {
         observer.observe(el);
       });
     })();
